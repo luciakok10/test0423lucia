@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>即時銷控｜居雷 JULE</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.inv-layout{display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:start;}
+.case-list{display:flex;flex-direction:column;gap:10px;}
+.case-item{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:14px 16px;cursor:none;transition:border-color .2s;text-decoration:none;color:var(--text);display:block;}
+.case-item:hover,.case-item.active{border-color:rgba(0,200,255,.4);}
+.case-item.active{background:rgba(0,200,255,.05);}
+.ci-name{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.07em;margin-bottom:3px;}
+.ci-meta{font-size:11px;color:var(--text-3);}
+.ci-avail{font-size:11px;color:var(--green);margin-top:5px;font-weight:500;}
+.ci-avail.low{color:var(--orange);}
+.ci-avail.sold{color:var(--red);}
+
+.inv-panel{background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden;position:sticky;top:110px;}
+.inv-panel-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.inv-live{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--blue);letter-spacing:.12em;text-transform:uppercase;font-weight:500;}
+.inv-dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 8px var(--green);animation:blink 1.5s ease-in-out infinite;}
+.inv-case-info{padding:20px 24px;border-bottom:1px solid var(--border);}
+.inv-case-name{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.07em;margin-bottom:4px;}
+.inv-case-meta{font-size:12px;color:var(--text-2);}
+.inv-stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--border);}
+.inv-stat{padding:16px 20px;text-align:center;border-right:1px solid var(--border);}
+.inv-stat:last-child{border-right:none;}
+.ist-num{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.05em;line-height:1;}
+.ist-label{font-size:10px;color:var(--text-3);letter-spacing:.1em;text-transform:uppercase;margin-top:3px;}
+.inv-floors{padding:20px 24px;}
+.floor-label{font-size:10px;color:var(--text-3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;}
+.floor-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.floor-num{font-size:11px;color:var(--text-3);width:28px;text-align:right;flex-shrink:0;}
+.floor-units{display:flex;gap:5px;flex:1;}
+.fu{width:36px;height:36px;border-radius:3px;border:1px solid;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;cursor:none;transition:transform .15s,box-shadow .15s;}
+.fu:hover{transform:scale(1.15);z-index:2;}
+.fu-a{background:rgba(0,229,160,.1);border-color:rgba(0,229,160,.35);color:var(--green);}
+.fu-a:hover{box-shadow:0 0 10px rgba(0,229,160,.4);}
+.fu-s{background:rgba(255,59,92,.1);border-color:rgba(255,59,92,.25);color:var(--red);}
+.fu-r{background:rgba(255,107,26,.12);border-color:rgba(255,107,26,.35);color:var(--orange);}
+.fu-r:hover{box-shadow:0 0 10px rgba(255,107,26,.35);}
+.inv-legend{display:flex;gap:16px;margin-top:14px;}
+.inv-legend span{font-size:11px;color:var(--text-3);display:flex;align-items:center;gap:6px;}
+.inv-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;}
+.la{background:var(--green);}.lr{background:var(--orange);}.ls{background:var(--red);}
+.inv-cta{padding:16px 24px;background:rgba(0,200,255,.04);border-top:1px solid var(--border);display:flex;gap:10px;}
+@media(max-width:960px){.inv-layout{grid-template-columns:1fr;}.inv-panel{position:static;}}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div id="cursor-slot"></div>
+<div id="nav-slot"></div>
+<div id="banner-slot"></div>
+<div class="page-wrap">
+  <div class="page-hero" data-title="LIVE">
+    <div class="page-eyebrow">Real-time Inventory</div>
+    <div class="page-title">即時<span>銷控</span></div>
+    <p class="page-sub">每戶價格與狀態即時公開。點選左側建案，查看完整樓層銷控資訊。</p>
+  </div>
+  <section class="section">
+    <div class="inv-layout">
+      <!-- LEFT: case list -->
+      <div>
+        <div class="sec-label" style="margin-bottom:14px">選擇建案</div>
+        <div class="case-list">
+          <a href="#" class="case-item active" onclick="return false">
+            <div class="ci-name">達觀 41</div>
+            <div class="ci-meta">台南市 新營區 · 電梯公寓</div>
+            <div class="ci-avail">▲ 8 戶可購買</div>
+          </a>
+          <a href="#" class="case-item" onclick="return false">
+            <div class="ci-name">梧址境 2</div>
+            <div class="ci-meta">台南市 麻豆區 · 電梯公寓</div>
+            <div class="ci-avail low">◎ 4 戶預約中</div>
+          </a>
+          <a href="#" class="case-item" onclick="return false">
+            <div class="ci-name">捷築鮮登 6</div>
+            <div class="ci-meta">台南市 佳里區 · 電梯公寓</div>
+            <div class="ci-avail low">▲ 3 戶可購買（最後機會）</div>
+          </a>
+          <a href="#" class="case-item" onclick="return false">
+            <div class="ci-name">達觀 39</div>
+            <div class="ci-meta">台南市 新營區 · 透天別墅</div>
+            <div class="ci-avail">▲ 10 戶可購買</div>
+          </a>
+          <a href="#" class="case-item" onclick="return false">
+            <div class="ci-name">永康名宅</div>
+            <div class="ci-meta">台南市 永康區 · 電梯公寓</div>
+            <div class="ci-avail">▲ 24 戶全數可售</div>
+          </a>
+          <a href="#" class="case-item" onclick="return false">
+            <div class="ci-name">安南首璽</div>
+            <div class="ci-meta">台南市 安南區 · 電梯公寓</div>
+            <div class="ci-avail sold">✕ 僅剩 2 戶</div>
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT: floor plan -->
+      <div class="inv-panel reveal">
+        <div class="inv-panel-head">
+          <div class="inv-live"><div class="inv-dot"></div>即時銷控</div>
+          <span id="invTime" style="font-size:11px;color:var(--text-3)">--:--:--</span>
+        </div>
+        <div class="inv-case-info">
+          <div class="inv-case-name">達觀 41</div>
+          <div class="inv-case-meta">台南市 新營區 玉井路 · 方元建設有限公司 · 電梯公寓 · 地上 7 層</div>
+        </div>
+        <div class="inv-stats">
+          <div class="inv-stat"><div class="ist-num" style="color:var(--green)">8</div><div class="ist-label">可購買</div></div>
+          <div class="inv-stat"><div class="ist-num" style="color:var(--orange)">3</div><div class="ist-label">預約中</div></div>
+          <div class="inv-stat"><div class="ist-num" style="color:var(--red)">10</div><div class="ist-label">已售出</div></div>
+        </div>
+        <div class="inv-floors">
+          <div class="floor-label">樓層銷控（由高至低）</div>
+          <div id="floorPlan"></div>
+          <div class="inv-legend">
+            <span><i class="la"></i>可購買</span>
+            <span><i class="lr"></i>預約中</span>
+            <span><i class="ls"></i>已售出</span>
+          </div>
+        </div>
+        <div class="inv-cta">
+          <a href="agency.html" class="btn-primary" style="flex:1;justify-content:center">預約看屋</a>
+          <a href="cases.html" class="btn-ghost" style="flex:1;justify-content:center">返回建案</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="footer-slot"></div>
+<script src="shared.js"></script>
+<script>
+initShared('inventory.html');
+setInterval(()=>{
+  const n=new Date(),pad=x=>String(x).padStart(2,'0');
+  const el=document.getElementById('invTime');
+  if(el)el.textContent=pad(n.getHours())+':'+pad(n.getMinutes())+':'+pad(n.getSeconds());
+},1000);
+
+// Floor plan
+const floors=[
+  [7,['a','a','r']],
+  [6,['s','a','a']],
+  [5,['a','r','s']],
+  [4,['s','s','a']],
+  [3,['a','a','s']],
+  [2,['r','s','a']],
+  [1,['s','a','a']],
+];
+const fp=document.getElementById('floorPlan');
+floors.forEach(([f,units])=>{
+  const row=document.createElement('div');
+  row.className='floor-row';
+  row.innerHTML=`<div class="floor-num">${f}F</div><div class="floor-units">${
+    units.map((s,i)=>`<div class="fu fu-${s}" title="${f}F-${i+1}號">${f}-${i+1}</div>`).join('')
+  }</div>`;
+  fp.appendChild(row);
+});
+
+// click case items
+document.querySelectorAll('.case-item').forEach(el=>{
+  el.addEventListener('click',e=>{
+    document.querySelectorAll('.case-item').forEach(x=>x.classList.remove('active'));
+    el.classList.add('active');
+  });
+});
+</script>
+</body></html>

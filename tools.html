@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>工具箱｜居雷 JULE</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.tools-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:40px;}
+.tab-btn{padding:12px 24px;border:none;background:transparent;color:var(--text-2);font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s;font-family:'Noto Sans TC',sans-serif;}
+.tab-btn:hover{color:var(--text);}
+.tab-btn.active{color:var(--orange);border-bottom-color:var(--orange);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;}
+.calc-panel{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:28px;}
+.calc-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.07em;margin-bottom:22px;display:flex;align-items:center;gap:10px;}
+.calc-title span{font-size:20px;}
+.result-box{background:var(--bg3);border:1px solid rgba(0,200,255,.2);border-radius:6px;padding:22px;margin-top:20px;}
+.result-main{font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:.05em;color:var(--orange);line-height:1;margin-bottom:4px;}
+.result-label{font-size:11px;color:var(--text-3);letter-spacing:.1em;text-transform:uppercase;}
+.result-breakdown{margin-top:14px;padding-top:14px;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.rb-item{}
+.rb-label{font-size:10px;color:var(--text-3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;}
+.rb-val{font-size:14px;color:var(--text);}
+
+.ping-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.ping-card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:20px;text-align:center;}
+.ping-card-title{font-size:11px;color:var(--text-3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;}
+.ping-val{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.05em;color:var(--blue);line-height:1;}
+.ping-unit{font-size:12px;color:var(--text-2);margin-top:4px;}
+
+.trend-placeholder{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:32px;text-align:center;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;}
+.trend-placeholder span{font-size:48px;}
+.trend-placeholder p{font-size:13px;color:var(--text-3);}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div id="cursor-slot"></div>
+<div id="nav-slot"></div>
+<div id="banner-slot"></div>
+<div class="page-wrap">
+  <div class="page-hero" data-title="TOOLS">
+    <div class="page-eyebrow">Smart Toolbox</div>
+    <div class="page-title">智能<span>工具箱</span></div>
+    <p class="page-sub">貸款試算、坪效換算、房價走勢、生活機能查詢，買房決策一站搞定。</p>
+  </div>
+  <section class="section">
+    <div class="tools-tabs">
+      <button class="tab-btn active" data-tab="loan">🧮 貸款試算</button>
+      <button class="tab-btn" data-tab="ping">📐 坪效換算</button>
+      <button class="tab-btn" data-tab="trend">📊 房價走勢</button>
+      <button class="tab-btn" data-tab="map">🗺️ 生活機能</button>
+    </div>
+
+    <!-- LOAN -->
+    <div class="tab-content active" id="tab-loan">
+      <div class="calc-grid">
+        <div class="calc-panel reveal">
+          <div class="calc-title"><span>🧮</span> 貸款試算</div>
+          <div class="form-group"><label class="form-label">房屋總價（萬元）</label><input type="number" class="form-input" id="loanTotal" value="1000" placeholder="例：1000"></div>
+          <div class="form-group"><label class="form-label">頭期款（萬元）</label><input type="number" class="form-input" id="loanDown" value="200" placeholder="例：200"></div>
+          <div class="form-group"><label class="form-label">貸款年限（年）</label>
+            <select class="form-select" id="loanYears"><option value="20">20 年</option><option value="25">25 年</option><option value="30" selected>30 年</option></select>
+          </div>
+          <div class="form-group"><label class="form-label">年利率（%）</label><input type="number" class="form-input" id="loanRate" value="2.5" step="0.1" placeholder="例：2.5"></div>
+          <button class="btn-primary" style="width:100%;justify-content:center" onclick="calcLoan()">立即試算</button>
+          <div class="result-box" id="loanResult">
+            <div class="result-main" id="lrMonthly">—</div>
+            <div class="result-label">每月還款金額（元）</div>
+            <div class="result-breakdown">
+              <div><div class="rb-label">貸款金額</div><div class="rb-val" id="lrAmount">—</div></div>
+              <div><div class="rb-label">總還款金額</div><div class="rb-val" id="lrTotal">—</div></div>
+              <div><div class="rb-label">利息總額</div><div class="rb-val" id="lrInterest">—</div></div>
+              <div><div class="rb-label">貸款成數</div><div class="rb-val" id="lrRatio">—</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="calc-panel reveal d1">
+          <div class="calc-title"><span>💡</span> 試算說明</div>
+          <p style="font-size:13px;color:var(--text-2);line-height:1.9;margin-bottom:16px">本試算採用<strong style="color:var(--text)">本利均攤法</strong>計算，為目前台灣銀行最常見的貸款還款方式。</p>
+          <p style="font-size:13px;color:var(--text-2);line-height:1.9;margin-bottom:16px">計算公式：月付金 = P × r × (1+r)^n / [(1+r)^n - 1]</p>
+          <div style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:16px;margin-top:8px;">
+            <div style="font-size:11px;color:var(--text-3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">注意事項</div>
+            <ul style="font-size:12px;color:var(--text-2);line-height:2;list-style:none;">
+              <li>· 實際利率依各銀行核定為準</li>
+              <li>· 首購族可申請優惠利率（最低 1.775%）</li>
+              <li>· 貸款成數最高 8 成（部分限制地區 7 成）</li>
+              <li>· 此試算不含保險費、手續費等附加費用</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PING -->
+    <div class="tab-content" id="tab-ping">
+      <div class="calc-grid">
+        <div class="calc-panel reveal">
+          <div class="calc-title"><span>📐</span> 坪效換算</div>
+          <div class="form-group"><label class="form-label">登記總坪數（坪）</label><input type="number" class="form-input" id="pingTotal" value="35" placeholder="例：35"></div>
+          <div class="form-group"><label class="form-label">公設比（%）</label><input type="number" class="form-input" id="pingPublic" value="30" placeholder="例：30"></div>
+          <div class="form-group"><label class="form-label">附屬建物（坪）</label><input type="number" class="form-input" id="pingAnnex" value="2" placeholder="例：2（陽台、雨遮等）"></div>
+          <button class="btn-primary" style="width:100%;justify-content:center" onclick="calcPing()">計算坪效</button>
+        </div>
+        <div class="calc-panel reveal d1">
+          <div class="calc-title"><span>📊</span> 換算結果</div>
+          <div class="ping-grid" id="pingResult">
+            <div class="ping-card"><div class="ping-card-title">登記總坪</div><div class="ping-val" id="pr1">35.0</div><div class="ping-unit">坪</div></div>
+            <div class="ping-card"><div class="ping-card-title">主建物坪</div><div class="ping-val" id="pr2">—</div><div class="ping-unit">坪</div></div>
+            <div class="ping-card"><div class="ping-card-title">實際使用</div><div class="ping-val" id="pr3">—</div><div class="ping-unit">坪（含附屬）</div></div>
+          </div>
+          <p style="font-size:12px;color:var(--text-3);line-height:1.8;margin-top:20px">主建物 = 登記總坪 × (1 - 公設比%) - 附屬建物<br>實際使用坪數 = 主建物 + 附屬建物（陽台等）</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TREND -->
+    <div class="tab-content" id="tab-trend">
+      <div class="trend-placeholder reveal">
+        <span>📊</span>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:var(--text)">房價走勢圖</div>
+        <p>連結實價登錄 API 後顯示各區域近五年交易資料</p>
+        <a href="agency.html" class="btn-primary" style="margin-top:8px">申請代銷合作後解鎖完整數據</a>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="tab-content" id="tab-map">
+      <div class="trend-placeholder reveal">
+        <span>🗺️</span>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em;color:var(--text)">生活機能地圖</div>
+        <p>整合 Google Maps API，顯示學區、醫院、捷運、商圈距離</p>
+        <a href="agency.html" class="btn-primary" style="margin-top:8px">申請代銷合作後解鎖完整功能</a>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="footer-slot"></div>
+<script src="shared.js"></script>
+<script>
+initShared('tools.html');
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+function fmt(n){return Math.round(n).toLocaleString();}
+
+function calcLoan(){
+  const P=(parseFloat(document.getElementById('loanTotal').value)-parseFloat(document.getElementById('loanDown').value))*10000;
+  const r=parseFloat(document.getElementById('loanRate').value)/100/12;
+  const n=parseInt(document.getElementById('loanYears').value)*12;
+  const total=parseFloat(document.getElementById('loanTotal').value)*10000;
+  const down=parseFloat(document.getElementById('loanDown').value)*10000;
+  if(!P||!r||!n)return;
+  const monthly=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  const totalPay=monthly*n;
+  document.getElementById('lrMonthly').textContent=fmt(monthly)+' 元';
+  document.getElementById('lrAmount').textContent=fmt(P/10000)+' 萬';
+  document.getElementById('lrTotal').textContent=fmt(totalPay/10000)+' 萬';
+  document.getElementById('lrInterest').textContent=fmt((totalPay-P)/10000)+' 萬';
+  document.getElementById('lrRatio').textContent=Math.round(P/total*100)+' 成';
+}
+
+function calcPing(){
+  const total=parseFloat(document.getElementById('pingTotal').value)||0;
+  const pub=parseFloat(document.getElementById('pingPublic').value)||0;
+  const annex=parseFloat(document.getElementById('pingAnnex').value)||0;
+  const main=total*(1-pub/100)-annex;
+  const actual=main+annex;
+  document.getElementById('pr1').textContent=total.toFixed(1);
+  document.getElementById('pr2').textContent=main.toFixed(1);
+  document.getElementById('pr3').textContent=actual.toFixed(1);
+}
+
+calcLoan(); calcPing();
+</script>
+</body></html>

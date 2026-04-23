@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>居雷 JULE｜台南房產即時情報平台</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── HERO ── */
+.hero {
+  min-height: 100vh; padding: 140px 48px 80px;
+  display: grid; grid-template-columns: 1fr 500px; gap: 60px; align-items: center;
+}
+.hero-eyebrow {
+  font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--blue); margin-bottom:22px; font-weight:500;
+  display:flex; align-items:center; gap:10px;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;width:20px;height:1px;background:var(--blue);}
+.hero h1 {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(72px,9vw,118px); line-height:.92; letter-spacing:.04em;
+}
+.ac-blue{color:var(--blue);text-shadow:0 0 40px rgba(0,200,255,.35);}
+.ac-orange{color:var(--orange);text-shadow:0 0 40px rgba(255,107,26,.35);}
+.hero-sub{font-size:15px;color:var(--text-2);line-height:1.9;max-width:500px;margin:20px 0 44px;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+.hero-stats{display:flex;gap:40px;margin-top:52px;padding-top:32px;border-top:1px solid var(--border);}
+.hs-num{font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:.05em;color:var(--blue);line-height:1;}
+.hs-label{font-size:11px;color:var(--text-3);letter-spacing:.1em;text-transform:uppercase;margin-top:4px;}
+
+/* ── LIVE PANEL ── */
+.live-panel {
+  background:var(--bg2); border:1px solid var(--border); border-radius:8px;
+  overflow:hidden; box-shadow:var(--glow-blue),inset 0 1px 0 rgba(255,255,255,.03);
+  position:relative;
+}
+.live-panel::before{
+  content:''; position:absolute; top:0;left:0;right:0; height:2px;
+  background:linear-gradient(90deg,transparent,var(--blue),var(--orange),transparent);
+  animation:scan 3s ease-in-out infinite;
+}
+@keyframes scan{0%,100%{opacity:.4}50%{opacity:1}}
+.lp-head{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.lp-live{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);}
+.lp-dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 8px var(--green);animation:blink 1.5s ease-in-out infinite;}
+.lp-time{font-size:11px;color:var(--text-3);letter-spacing:.05em;}
+.lp-case{padding:18px 22px 14px;border-bottom:1px solid var(--border);}
+.lp-cname{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.08em;margin-bottom:2px;}
+.lp-cmeta{font-size:11px;color:var(--text-2);letter-spacing:.05em;}
+.lp-cmeta span{color:var(--orange);margin-left:8px;}
+.lp-grid-wrap{padding:14px 22px;}
+.lp-glabel{font-size:10px;color:var(--text-3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:9px;}
+.unit-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+.u{aspect-ratio:1;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;cursor:none;transition:transform .15s,box-shadow .15s;border:1px solid;}
+.u:hover{transform:scale(1.2);z-index:2;}
+.u-a{background:rgba(0,229,160,.1);border-color:rgba(0,229,160,.35);color:var(--green);}
+.u-a:hover{box-shadow:0 0 10px rgba(0,229,160,.4);}
+.u-s{background:rgba(255,59,92,.1);border-color:rgba(255,59,92,.25);color:var(--red);}
+.u-r{background:rgba(255,107,26,.12);border-color:rgba(255,107,26,.35);color:var(--orange);}
+.u-r:hover{box-shadow:0 0 10px rgba(255,107,26,.35);}
+.u-legend{display:flex;gap:12px;margin-top:9px;}
+.u-legend span{font-size:10px;color:var(--text-3);display:flex;align-items:center;gap:5px;}
+.u-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;}
+.la{background:var(--green);}.lr{background:var(--orange);}.ls{background:var(--red);}
+.lp-price{padding:14px 22px;background:rgba(0,200,255,.04);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.lp-plabel{font-size:10px;color:var(--text-3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;}
+.lp-pval{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.06em;color:var(--orange);text-shadow:0 0 18px rgba(255,107,26,.28);}
+.lp-punit{font-size:13px;color:var(--text-2);}
+
+/* ── FEATURED CASES (home) ── */
+.feat-card{text-decoration:none;color:var(--text);cursor:none;display:block;}
+.fc-thumb{width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;overflow:hidden;}
+.fc-t1{background:linear-gradient(135deg,#0d2040,#0a3060);}
+.fc-t2{background:linear-gradient(135deg,#1a1020,#2a1040);}
+.fc-t3{background:linear-gradient(135deg,#0d2030,#102840);}
+.fc-badges{position:absolute;top:11px;left:11px;display:flex;gap:6px;}
+.fc-avail{position:absolute;bottom:0;left:0;right:0;padding:7px 12px 9px;background:linear-gradient(transparent,rgba(8,11,18,.85));display:flex;align-items:center;gap:8px;}
+.fc-avtrack{flex:1;height:3px;background:rgba(255,255,255,.1);border-radius:2px;}
+.fc-avfill{height:100%;background:var(--green);border-radius:2px;box-shadow:0 0 6px var(--green);}
+.fc-avpct{font-size:10px;color:var(--green);font-weight:500;white-space:nowrap;}
+.fc-body{padding:18px;}
+.fc-name{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.08em;margin-bottom:3px;}
+.fc-loc{font-size:11px;color:var(--text-3);letter-spacing:.05em;margin-bottom:12px;}
+.fc-specs{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border);}
+.sl{font-size:9px;color:var(--text-3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px;}
+.sv{font-size:12px;color:var(--text);}
+.fc-pr{display:flex;justify-content:space-between;align-items:flex-end;}
+.fc-price{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.05em;color:var(--orange);}
+.fc-per{font-size:11px;color:var(--text-3);}
+.fc-arr{width:26px;height:26px;border:1px solid rgba(0,200,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:12px;transition:background .2s,border-color .2s;}
+.feat-card:hover .fc-arr{background:var(--blue);color:var(--bg);border-color:var(--blue);}
+
+/* ── CTA ── */
+.cta-section{padding:110px 48px;text-align:center;position:relative;overflow:hidden;}
+.cta-section::before{content:'JULE';position:absolute;font-family:'Bebas Neue',sans-serif;font-size:280px;letter-spacing:.05em;color:rgba(0,200,255,.025);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;user-select:none;white-space:nowrap;}
+.cta-eye{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);font-weight:500;margin-bottom:18px;display:flex;align-items:center;gap:14px;justify-content:center;}
+.cta-eye::before,.cta-eye::after{content:'';display:block;width:36px;height:1px;background:var(--orange);}
+.cta-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,7vw,78px);letter-spacing:.05em;line-height:1;margin-bottom:18px;}
+.cta-title span{color:var(--orange);}
+.cta-sub{font-size:14px;color:var(--text-2);max-width:460px;margin:0 auto 44px;line-height:1.9;}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+@media(max-width:1024px){.hero{grid-template-columns:1fr;padding:130px 24px 60px;}.live-panel{display:none;}.hero-stats{flex-wrap:wrap;gap:24px;}}
+@media(max-width:640px){.hero{padding:110px 16px 48px;}.cta-section{padding:72px 16px;}}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div id="cursor-slot"></div>
+<div id="nav-slot"></div>
+<div id="banner-slot"></div>
+
+<div class="page-wrap" style="padding-top:102px">
+<!-- HERO -->
+<section class="hero" style="position:relative;z-index:10">
+  <div class="hero-left">
+    <div class="hero-eyebrow">台灣首創 銷控即時公開</div>
+    <h1><div class="ac-blue">買房</div><div>沒有</div><div class="ac-orange">秘密</div></h1>
+    <p class="hero-sub">每一戶的價格與狀態，即時透明公開。<br>不靠關係，不需打電話，在家掌握全局。</p>
+    <div class="hero-ctas">
+      <a href="cases.html" class="btn-primary">查看即時銷控 →</a>
+      <a href="agency.html" class="btn-ghost">加入數位代銷</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hs-num" data-count="38">0</div><div class="hs-label">在售建案</div></div>
+      <div><div class="hs-num" data-count="1247">0</div><div class="hs-label">追蹤戶別</div></div>
+      <div><div class="hs-num" data-count="96">0</div><div class="hs-label">成交滿意 %</div></div>
+    </div>
+  </div>
+  <div class="live-panel">
+    <div class="lp-head">
+      <div class="lp-live"><div class="lp-dot"></div>即時銷控</div>
+      <div class="lp-time" id="liveTime">--:--:--</div>
+    </div>
+    <div class="lp-case">
+      <div class="lp-cname">達觀 41</div>
+      <div class="lp-cmeta">台南市 新營區 · 電梯公寓<span>21 戶</span></div>
+    </div>
+    <div class="lp-grid-wrap">
+      <div class="lp-glabel">戶別狀態一覽</div>
+      <div class="unit-grid" id="unitGrid"></div>
+      <div class="u-legend">
+        <span><i class="la"></i>可購買</span>
+        <span><i class="lr"></i>預約中</span>
+        <span><i class="ls"></i>已售出</span>
+      </div>
+    </div>
+    <div class="lp-price">
+      <div>
+        <div class="lp-plabel">推薦 2號 6房3廳7衛</div>
+        <div class="lp-pval">4,888 <span class="lp-punit">萬</span></div>
+      </div>
+      <a href="inventory.html" class="btn-sm">查看詳情</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="section" style="position:relative;z-index:10">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;" class="reveal">
+    <div>
+      <div class="sec-label">Featured Projects</div>
+      <div class="sec-title" style="margin-bottom:0">精選建案</div>
+    </div>
+    <a href="cases.html" class="btn-sm-ghost">全部建案 →</a>
+  </div>
+  <div class="grid-3">
+    <a href="cases.html" class="card feat-card reveal d1">
+      <div class="fc-thumb fc-t1">
+        <div class="fc-badges"><span class="badge badge-blue">精選</span><span class="badge badge-orange">熱銷中</span></div>
+        🏢
+        <div class="fc-avail"><div class="fc-avtrack"><div class="fc-avfill" style="width:60%"></div></div><div class="fc-avpct">60% 可售</div></div>
+      </div>
+      <div class="fc-body">
+        <div class="fc-name">梧址境 2</div><div class="fc-loc">台南市 麻豆區 · 新達建設</div>
+        <div class="fc-specs">
+          <div><div class="sl">類型</div><div class="sv">電梯公寓</div></div>
+          <div><div class="sl">可售戶別</div><div class="sv">16 戶</div></div>
+          <div><div class="sl">坪數</div><div class="sv">27.99～39.45坪</div></div>
+          <div><div class="sl">類別</div><div class="sv">預售屋</div></div>
+        </div>
+        <div class="fc-pr"><div><div class="fc-price">698～1,098萬</div><div class="fc-per">坪單價 24～27.3萬</div></div><div class="fc-arr">→</div></div>
+      </div>
+    </a>
+    <a href="cases.html" class="card feat-card reveal d2">
+      <div class="fc-thumb fc-t2">
+        <div class="fc-badges"><span class="badge badge-blue">精選</span><span class="badge badge-green">開案中</span></div>
+        🏡
+        <div class="fc-avail"><div class="fc-avtrack"><div class="fc-avfill" style="width:85%"></div></div><div class="fc-avpct">85% 可售</div></div>
+      </div>
+      <div class="fc-body">
+        <div class="fc-name">達觀 39</div><div class="fc-loc">台南市 新營區 · 方元建設</div>
+        <div class="fc-specs">
+          <div><div class="sl">類型</div><div class="sv">透天別墅</div></div>
+          <div><div class="sl">可售戶別</div><div class="sv">12 戶</div></div>
+          <div><div class="sl">坪數</div><div class="sv">54.37～60.80坪</div></div>
+          <div><div class="sl">類別</div><div class="sv">新成屋</div></div>
+        </div>
+        <div class="fc-pr"><div><div class="fc-price">1,420～1,700萬</div><div class="fc-per">坪單價 23～25萬</div></div><div class="fc-arr">→</div></div>
+      </div>
+    </a>
+    <a href="cases.html" class="card feat-card reveal d3">
+      <div class="fc-thumb fc-t3">
+        <div class="fc-badges"><span class="badge badge-blue">精選</span><span class="badge badge-orange">熱銷中</span></div>
+        🏠
+        <div class="fc-avail"><div class="fc-avtrack"><div class="fc-avfill" style="width:30%"></div></div><div class="fc-avpct">30% 可售</div></div>
+      </div>
+      <div class="fc-body">
+        <div class="fc-name">捷築鮮登 6</div><div class="fc-loc">台南市 佳里區 · 捷築建設</div>
+        <div class="fc-specs">
+          <div><div class="sl">類型</div><div class="sv">電梯公寓</div></div>
+          <div><div class="sl">可售戶別</div><div class="sv">11 戶</div></div>
+          <div><div class="sl">坪數</div><div class="sv">22～31坪</div></div>
+          <div><div class="sl">類別</div><div class="sv">新成屋</div></div>
+        </div>
+        <div class="fc-pr"><div><div class="fc-price">499～768萬</div><div class="fc-per">坪單價 22～24萬</div></div><div class="fc-arr">→</div></div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section section-alt" style="position:relative;z-index:10">
+  <div class="cta-eye">Digital Agency Partner</div>
+  <div class="cta-title reveal">加入<span>數位代銷</span><br>讓建案被看見</div>
+  <p class="cta-sub reveal">銷控即時透明，降低人力成本，提升成交效率。讓數據說話，讓買方信任。</p>
+  <div class="cta-btns reveal">
+    <a href="agency.html" class="btn-primary">立即申請合作</a>
+    <a href="cases.html" class="btn-ghost">瀏覽建案</a>
+  </div>
+</section>
+</div>
+
+<div id="footer-slot"></div>
+<script src="shared.js"></script>
+<script>
+initShared('index.html');
+// live time
+setInterval(()=>{
+  const n=new Date(),pad=x=>String(x).padStart(2,'0');
+  const el=document.getElementById('liveTime');
+  if(el) el.textContent=pad(n.getHours())+':'+pad(n.getMinutes())+':'+pad(n.getSeconds());
+},1000);
+// unit grid
+const g=document.getElementById('unitGrid');
+if(g){['a','a','a','s','a','r','s','a','a','a','s','a','a','r','a','s','a','a','r','a','s'].forEach((s,i)=>{
+  const d=document.createElement('div');d.className='u u-'+s;d.textContent=i+1;g.appendChild(d);
+});}
+</script>
+</body></html>

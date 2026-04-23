@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>代銷合作｜居雷 JULE</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.agency-layout{display:grid;grid-template-columns:1fr 440px;gap:48px;align-items:start;}
+.features-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:40px;}
+.feat-card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:22px;}
+.feat-icon{font-size:28px;margin-bottom:12px;}
+.feat-name{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.07em;margin-bottom:6px;}
+.feat-desc{font-size:12px;color:var(--text-3);line-height:1.7;}
+
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:40px;}
+.price-card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:24px;text-align:center;}
+.price-card.featured{border-color:var(--orange);background:rgba(255,107,26,.05);}
+.price-plan{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-2);margin-bottom:10px;}
+.price-val{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:.04em;color:var(--text);line-height:1;margin-bottom:4px;}
+.price-period{font-size:11px;color:var(--text-3);}
+.price-features{margin:16px 0;text-align:left;}
+.price-features li{font-size:12px;color:var(--text-2);padding:5px 0;border-bottom:1px solid var(--border);list-style:none;display:flex;align-items:center;gap:8px;}
+.price-features li::before{content:'✓';color:var(--green);font-weight:700;font-size:11px;}
+
+.apply-panel{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:28px;position:sticky;top:110px;}
+.ap-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.07em;margin-bottom:6px;}
+.ap-sub{font-size:12px;color:var(--text-2);margin-bottom:24px;}
+.ap-top-bar{height:2px;background:linear-gradient(90deg,var(--orange),var(--blue));border-radius:2px 2px 0 0;margin:-28px -28px 24px;}
+
+@media(max-width:960px){.agency-layout{grid-template-columns:1fr;}.apply-panel{position:static;}.features-grid,.pricing-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div id="cursor-slot"></div>
+<div id="nav-slot"></div>
+<div id="banner-slot"></div>
+<div class="page-wrap">
+  <div class="page-hero" data-title="AGENCY">
+    <div class="page-eyebrow">Digital Agency</div>
+    <div class="page-title">代銷<span>合作</span></div>
+    <p class="page-sub">加入居雷數位代銷，讓銷控透明化、行銷數位化，降低人力成本，提升成交效率。</p>
+  </div>
+  <section class="section">
+    <div class="agency-layout">
+      <div>
+        <div class="sec-label">平台優勢</div>
+        <div class="sec-title">為什麼選擇居雷？</div>
+        <div class="features-grid">
+          <div class="feat-card reveal">
+            <div class="feat-icon">⚡</div>
+            <div class="feat-name">即時銷控公開</div>
+            <div class="feat-desc">戶別狀態毫秒級同步，所有潛在買家同時看到最新資訊，消除資訊落差</div>
+          </div>
+          <div class="feat-card reveal d1">
+            <div class="feat-icon">📊</div>
+            <div class="feat-name">數據分析儀表板</div>
+            <div class="feat-desc">追蹤頁面瀏覽、諮詢轉換率、每戶被關注次數，用數據優化銷售策略</div>
+          </div>
+          <div class="feat-card reveal d2">
+            <div class="feat-icon">🔔</div>
+            <div class="feat-name">自動潛客通知</div>
+            <div class="feat-desc">有買家追蹤你的建案，一旦有戶別釋出，系統自動發 Email + LINE 通知</div>
+          </div>
+          <div class="feat-card reveal d3">
+            <div class="feat-icon">📱</div>
+            <div class="feat-name">手機後台管理</div>
+            <div class="feat-desc">隨時隨地更新戶別狀態，不需回辦公室，出門看屋也能同步更新銷控</div>
+          </div>
+        </div>
+
+        <div class="sec-label">方案選擇</div>
+        <div class="sec-title">彈性收費，無隱藏費用</div>
+        <div class="pricing-grid">
+          <div class="price-card reveal">
+            <div class="price-plan">基本方案</div>
+            <div class="price-val">免費</div>
+            <div class="price-period">1個建案 · 限時體驗</div>
+            <ul class="price-features">
+              <li>1 個建案上架</li>
+              <li>即時銷控功能</li>
+              <li>基本數據統計</li>
+              <li style="opacity:.4;text-decoration:line-through;">潛客自動通知</li>
+              <li style="opacity:.4;text-decoration:line-through;">進階分析報告</li>
+            </ul>
+            <a href="#applyForm" class="btn-ghost" style="width:100%;justify-content:center">免費試用</a>
+          </div>
+          <div class="price-card featured reveal d1">
+            <div style="display:flex;justify-content:center;margin-bottom:10px"><span class="badge badge-orange">最受歡迎</span></div>
+            <div class="price-plan">專業方案</div>
+            <div class="price-val">洽詢</div>
+            <div class="price-period">無限建案 · 完整功能</div>
+            <ul class="price-features">
+              <li>無限建案上架</li>
+              <li>即時銷控功能</li>
+              <li>完整數據分析</li>
+              <li>潛客自動通知</li>
+              <li>專屬客服支援</li>
+            </ul>
+            <a href="#applyForm" class="btn-primary" style="width:100%;justify-content:center">立即申請</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Apply Form -->
+      <div class="apply-panel" id="applyForm">
+        <div class="ap-top-bar"></div>
+        <div class="ap-title">申請數位代銷</div>
+        <div class="ap-sub">填寫以下資料，我們將在 1 個工作天內與您聯繫</div>
+        <div class="form-group"><label class="form-label">公司名稱 *</label><input type="text" class="form-input" placeholder="例：XX建設有限公司"></div>
+        <div class="form-group"><label class="form-label">聯絡人姓名 *</label><input type="text" class="form-input" placeholder="您的姓名"></div>
+        <div class="form-group"><label class="form-label">聯絡電話 *</label><input type="tel" class="form-input" placeholder="0912-345-678"></div>
+        <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-input" placeholder="your@email.com"></div>
+        <div class="form-group"><label class="form-label">建案數量</label>
+          <select class="form-select"><option>1 個</option><option>2～5 個</option><option>5 個以上</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">備註</label><textarea class="form-textarea" placeholder="請簡述建案資訊或其他需求…" style="min-height:90px"></textarea></div>
+        <button class="btn-primary" style="width:100%;justify-content:center" onclick="this.textContent='已送出，感謝您！';this.disabled=true;this.style.background='var(--green)'">送出申請</button>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="footer-slot"></div>
+<script src="shared.js"></script>
+<script>initShared('agency.html');</script>
+</body></html>

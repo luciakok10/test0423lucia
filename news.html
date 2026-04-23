@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>市場快訊｜居雷 JULE</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.news-filter{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px;}
+.nf-btn{padding:7px 18px;border:1px solid var(--border);background:transparent;color:var(--text-2);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-radius:3px;cursor:none;transition:border-color .2s,color .2s,background .2s;font-family:'Noto Sans TC',sans-serif;}
+.nf-btn:hover,.nf-btn.active{border-color:var(--orange);color:var(--orange);background:var(--orange-dim);}
+
+.news-main-grid{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:20px;}
+.news-hero-card{text-decoration:none;color:var(--text);cursor:none;display:block;}
+.nhc-thumb{aspect-ratio:16/7;background:linear-gradient(135deg,#0d1a30,#1a0d30);border-radius:6px 6px 0 0;display:flex;align-items:flex-end;padding:28px;position:relative;overflow:hidden;}
+.nhc-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 20%,rgba(8,11,18,.85));}
+.nhc-content{position:relative;z-index:2;}
+.news-tag{display:inline-block;padding:3px 9px;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:2px;margin-bottom:9px;}
+.nt-orange{background:var(--orange);color:white;}
+.nt-blue{background:rgba(0,200,255,.12);color:var(--blue);}
+.nt-green{background:rgba(0,229,160,.12);color:var(--green);}
+.nt-red{background:rgba(255,59,92,.12);color:var(--red);}
+.nhc-title{font-size:20px;font-weight:500;line-height:1.5;margin-bottom:8px;}
+.nhc-date{font-size:10px;color:var(--text-3);letter-spacing:.06em;}
+.nhc-body{padding:20px;background:var(--bg2);border:1px solid var(--border);border-top:none;border-radius:0 0 6px 6px;}
+.nhc-excerpt{font-size:13px;color:var(--text-2);line-height:1.8;}
+
+.news-side-stack{display:flex;flex-direction:column;gap:14px;}
+.ns-card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:18px;text-decoration:none;color:var(--text);cursor:none;transition:border-color .25s;display:block;}
+.ns-card:hover{border-color:rgba(0,200,255,.28);}
+.ns-title{font-size:14px;font-weight:400;line-height:1.6;margin-bottom:7px;}
+.ns-date{font-size:10px;color:var(--text-3);letter-spacing:.06em;}
+
+.news-list{display:flex;flex-direction:column;gap:14px;}
+.nl-card{display:flex;gap:16px;align-items:flex-start;background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:18px;text-decoration:none;color:var(--text);cursor:none;transition:border-color .25s;}
+.nl-card:hover{border-color:rgba(0,200,255,.28);}
+.nl-num{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--text-3);letter-spacing:.05em;line-height:1;flex-shrink:0;width:36px;}
+.nl-content{flex:1;}
+.nl-title{font-size:14px;font-weight:400;line-height:1.6;margin-bottom:6px;}
+.nl-meta{font-size:11px;color:var(--text-3);display:flex;gap:12px;}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div id="cursor-slot"></div>
+<div id="nav-slot"></div>
+<div id="banner-slot"></div>
+<div class="page-wrap">
+  <div class="page-hero" data-title="NEWS">
+    <div class="page-eyebrow">Market Intelligence</div>
+    <div class="page-title">市場<span>快訊</span></div>
+    <p class="page-sub">台南房市最新動態、政策解讀、建案快訊，讓你比別人先一步掌握資訊。</p>
+  </div>
+  <section class="section">
+    <div class="news-filter reveal">
+      <button class="nf-btn active">全部</button>
+      <button class="nf-btn">市場動態</button>
+      <button class="nf-btn">政策解讀</button>
+      <button class="nf-btn">建案快訊</button>
+      <button class="nf-btn">投資分析</button>
+    </div>
+
+    <div class="news-main-grid">
+      <a href="#" class="card news-hero-card reveal">
+        <div class="nhc-thumb">
+          <div class="nhc-content">
+            <div class="news-tag nt-orange">市場動態</div>
+            <div class="nhc-title">台南房市2026年首季成交量創近三年新高，麻豆、新營區最受矚目</div>
+            <div class="nhc-date">2026.04.20 · 5 分鐘閱讀</div>
+          </div>
+        </div>
+        <div class="nhc-body">
+          <p class="nhc-excerpt">根據最新實價登錄數據，台南市今年首季住宅交易量較去年同期成長18.3%，其中以麻豆區、新營區增幅最為顯著。專家分析，南科周邊生活機能提升及重劃區土地開發是主要驅動因素……</p>
+        </div>
+      </a>
+      <div class="news-side-stack">
+        <a href="#" class="ns-card reveal d1">
+          <div class="news-tag nt-blue" style="margin-bottom:7px">政策解讀</div>
+          <div class="ns-title">央行第八波信用管制後買房策略整理</div>
+          <div class="ns-date">2026.04.18</div>
+        </a>
+        <a href="#" class="ns-card reveal d2">
+          <div class="news-tag nt-green" style="margin-bottom:7px">建案快訊</div>
+          <div class="ns-title">達觀39透天別墅正式開案，12戶限量登場</div>
+          <div class="ns-date">2026.04.15</div>
+        </a>
+        <a href="#" class="ns-card reveal d3">
+          <div class="news-tag nt-red" style="margin-bottom:7px">投資分析</div>
+          <div class="ns-title">台南重劃區五年增值潛力完整評比</div>
+          <div class="ns-date">2026.04.12</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="sec-label" style="margin:48px 0 20px">更多快訊</div>
+    <div class="news-list">
+      <a href="#" class="nl-card reveal"><div class="nl-num">01</div><div class="nl-content"><div class="news-tag nt-orange" style="margin-bottom:7px">市場動態</div><div class="nl-title">南科擴廠帶動周邊住宅需求，永康、歸仁區看漲</div><div class="nl-meta"><span>2026.04.10</span><span>3 分鐘</span></div></div></a>
+      <a href="#" class="nl-card reveal d1"><div class="nl-num">02</div><div class="nl-content"><div class="news-tag nt-blue" style="margin-bottom:7px">政策解讀</div><div class="nl-title">房屋稅新制2026年上路，自住族影響有限，囤房族壓力大增</div><div class="nl-meta"><span>2026.04.08</span><span>4 分鐘</span></div></div></a>
+      <a href="#" class="nl-card reveal d2"><div class="nl-num">03</div><div class="nl-content"><div class="news-tag nt-green" style="margin-bottom:7px">建案快訊</div><div class="nl-title">安南首璽進入尾盤，僅剩2戶，有意者把握最後機會</div><div class="nl-meta"><span>2026.04.06</span><span>2 分鐘</span></div></div></a>
+      <a href="#" class="nl-card reveal d3"><div class="nl-num">04</div><div class="nl-content"><div class="news-tag nt-red" style="margin-bottom:7px">投資分析</div><div class="nl-title">台南中古屋vs預售屋：2026年哪個更值得買？</div><div class="nl-meta"><span>2026.04.04</span><span>6 分鐘</span></div></div></a>
+    </div>
+  </section>
+</div>
+<div id="footer-slot"></div>
+<script src="shared.js"></script>
+<script>
+initShared('news.html');
+document.querySelectorAll('.nf-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.nf-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+</script>
+</body></html>

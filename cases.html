@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>建案總覽｜居雷 JULE</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.filter-bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px;padding:20px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;}
+.filter-bar select,.filter-bar input{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:9px 14px;border-radius:4px;font-family:'Noto Sans TC',sans-serif;font-size:12px;cursor:none;outline:none;transition:border-color .2s;}
+.filter-bar select:focus,.filter-bar input:focus{border-color:rgba(0,200,255,.4);}
+.filter-bar select{appearance:none;}
+.filter-bar .btn-primary{padding:9px 22px;font-size:11px;margin-left:auto;}
+
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.c-card{text-decoration:none;color:var(--text);cursor:none;display:block;}
+.c-thumb{width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:46px;position:relative;overflow:hidden;}
+.ct1{background:linear-gradient(135deg,#0d2040,#0a3060);}
+.ct2{background:linear-gradient(135deg,#1a1020,#2a1040);}
+.ct3{background:linear-gradient(135deg,#0d2030,#102840);}
+.ct4{background:linear-gradient(135deg,#0d1a20,#102038);}
+.ct5{background:linear-gradient(135deg,#1a1030,#241048);}
+.ct6{background:linear-gradient(135deg,#10200d,#183018);}
+.c-badges{position:absolute;top:11px;left:11px;display:flex;gap:5px;}
+.c-avail{position:absolute;bottom:0;left:0;right:0;padding:7px 12px 9px;background:linear-gradient(transparent,rgba(8,11,18,.85));display:flex;align-items:center;gap:8px;}
+.c-avtrack{flex:1;height:3px;background:rgba(255,255,255,.1);border-radius:2px;}
+.c-avfill{height:100%;background:var(--green);border-radius:2px;box-shadow:0 0 5px var(--green);}
+.c-avpct{font-size:10px;color:var(--green);font-weight:500;white-space:nowrap;}
+.c-body{padding:17px;}
+.c-name{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.08em;margin-bottom:3px;}
+.c-loc{font-size:11px;color:var(--text-3);letter-spacing:.05em;margin-bottom:11px;}
+.c-specs{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin-bottom:13px;padding-bottom:13px;border-bottom:1px solid var(--border);}
+.sl{font-size:9px;color:var(--text-3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1px;}
+.sv{font-size:12px;color:var(--text);}
+.c-pr{display:flex;justify-content:space-between;align-items:flex-end;}
+.c-price{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:.05em;color:var(--orange);}
+.c-per{font-size:10px;color:var(--text-3);}
+.c-arr{width:26px;height:26px;border:1px solid rgba(0,200,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:12px;transition:background .2s,border-color .2s;}
+.c-card:hover .c-arr{background:var(--blue);color:var(--bg);border-color:var(--blue);}
+
+.pagination{display:flex;gap:8px;justify-content:center;margin-top:56px;}
+.pg-btn{width:38px;height:38px;border:1px solid var(--border);background:transparent;color:var(--text-2);border-radius:4px;cursor:none;display:flex;align-items:center;justify-content:center;font-size:13px;text-decoration:none;transition:border-color .2s,color .2s;}
+.pg-btn:hover,.pg-btn.active{border-color:var(--blue);color:var(--blue);}
+.pg-btn.active{background:var(--blue-dim);}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div id="cursor-slot"></div>
+<div id="nav-slot"></div>
+<div id="banner-slot"></div>
+<div class="page-wrap">
+  <div class="page-hero" data-title="CASES">
+    <div class="page-eyebrow">All Projects</div>
+    <div class="page-title">建案<span>總覽</span></div>
+    <p class="page-sub">台南地區精選在售建案，銷控狀態即時公開，坪數、價格全透明。</p>
+  </div>
+
+  <section class="section">
+    <!-- Filter -->
+    <div class="filter-bar reveal">
+      <select class="form-select" style="width:auto">
+        <option>全部區域</option><option>麻豆區</option><option>新營區</option>
+        <option>佳里區</option><option>永康區</option><option>安南區</option>
+      </select>
+      <select class="form-select" style="width:auto">
+        <option>全部類型</option><option>電梯公寓</option><option>透天別墅</option><option>套房</option>
+      </select>
+      <select class="form-select" style="width:auto">
+        <option>全部售型</option><option>預售屋</option><option>新成屋</option><option>中古屋</option>
+      </select>
+      <select class="form-select" style="width:auto">
+        <option>價格區間</option><option>500萬以下</option><option>500～1,000萬</option>
+        <option>1,000～2,000萬</option><option>2,000萬以上</option>
+      </select>
+      <a href="#" class="btn-primary">套用篩選</a>
+    </div>
+
+    <div class="case-grid">
+      <!-- Card 1 -->
+      <a href="inventory.html" class="card c-card reveal d1">
+        <div class="c-thumb ct1"><div class="c-badges"><span class="badge badge-blue">精選</span><span class="badge badge-orange">熱銷中</span></div>🏢<div class="c-avail"><div class="c-avtrack"><div class="c-avfill" style="width:60%"></div></div><div class="c-avpct">60% 可售</div></div></div>
+        <div class="c-body"><div class="c-name">梧址境 2</div><div class="c-loc">台南市 麻豆區 · 新達建設</div><div class="c-specs"><div><div class="sl">類型</div><div class="sv">電梯公寓</div></div><div><div class="sl">可售戶別</div><div class="sv">16 戶</div></div><div><div class="sl">坪數</div><div class="sv">27.99～39.45坪</div></div><div><div class="sl">類別</div><div class="sv">預售屋</div></div></div><div class="c-pr"><div><div class="c-price">698～1,098萬</div><div class="c-per">坪單價 24～27.3萬</div></div><div class="c-arr">→</div></div></div>
+      </a>
+      <!-- Card 2 -->
+      <a href="inventory.html" class="card c-card reveal d2">
+        <div class="c-thumb ct2"><div class="c-badges"><span class="badge badge-blue">精選</span><span class="badge badge-green">開案中</span></div>🏡<div class="c-avail"><div class="c-avtrack"><div class="c-avfill" style="width:85%"></div></div><div class="c-avpct">85% 可售</div></div></div>
+        <div class="c-body"><div class="c-name">達觀 39</div><div class="c-loc">台南市 新營區 · 方元建設</div><div class="c-specs"><div><div class="sl">類型</div><div class="sv">透天別墅</div></div><div><div class="sl">可售戶別</div><div class="sv">12 戶</div></div><div><div class="sl">坪數</div><div class="sv">54.37～60.80坪</div></div><div><div class="sl">類別</div><div class="sv">新成屋</div></div></div><div class="c-pr"><div><div class="c-price">1,420～1,700萬</div><div class="c-per">坪單價 23～25萬</div></div><div class="c-arr">→</div></div></div>
+      </a>
+      <!-- Card 3 -->
+      <a href="inventory.html" class="card c-card reveal d3">
+        <div class="c-thumb ct3"><div class="c-badges"><span class="badge badge-blue">精選</span><span class="badge badge-orange">熱銷中</span></div>🏠<div class="c-avail"><div class="c-avtrack"><div class="c-avfill" style="width:30%"></div></div><div class="c-avpct">30% 可售</div></div></div>
+        <div class="c-body"><div class="c-name">捷築鮮登 6</div><div class="c-loc">台南市 佳里區 · 捷築建設</div><div class="c-specs"><div><div class="sl">類型</div><div class="sv">電梯公寓</div></div><div><div class="sl">可售戶別</div><div class="sv">11 戶</div></div><div><div class="sl">坪數</div><div class="sv">22～31坪</div></div><div><div class="sl">類別</div><div class="sv">新成屋</div></div></div><div class="c-pr"><div><div class="c-price">499～768萬</div><div class="c-per">坪單價 22～24萬</div></div><div class="c-arr">→</div></div></div>
+      </a>
+      <!-- Card 4 -->
+      <a href="inventory.html" class="card c-card reveal d1">
+        <div class="c-thumb ct4"><div class="c-badges"><span class="badge badge-outline">一般</span></div>🏗️<div class="c-avail"><div class="c-avtrack"><div class="c-avfill" style="width:100%"></div></div><div class="c-avpct">100% 可售</div></div></div>
+        <div class="c-body"><div class="c-name">永康名宅</div><div class="c-loc">台南市 永康區 · 富裕建設</div><div class="c-specs"><div><div class="sl">類型</div><div class="sv">電梯公寓</div></div><div><div class="sl">可售戶別</div><div class="sv">24 戶</div></div><div><div class="sl">坪數</div><div class="sv">30～50坪</div></div><div><div class="sl">類別</div><div class="sv">預售屋</div></div></div><div class="c-pr"><div><div class="c-price">880～1,500萬</div><div class="c-per">坪單價 28～30萬</div></div><div class="c-arr">→</div></div></div>
+      </a>
+      <!-- Card 5 -->
+      <a href="inventory.html" class="card c-card reveal d2">
+        <div class="c-thumb ct5"><div class="c-badges"><span class="badge badge-red">最後機會</span></div>🏢<div class="c-avail"><div class="c-avtrack"><div class="c-avfill" style="width:10%"></div></div><div class="c-avpct">10% 可售</div></div></div>
+        <div class="c-body"><div class="c-name">安南首璽</div><div class="c-loc">台南市 安南區 · 昇陽建設</div><div class="c-specs"><div><div class="sl">類型</div><div class="sv">電梯公寓</div></div><div><div class="sl">可售戶別</div><div class="sv">3 戶</div></div><div><div class="sl">坪數</div><div class="sv">35～42坪</div></div><div><div class="sl">類別</div><div class="sv">新成屋</div></div></div><div class="c-pr"><div><div class="c-price">1,050～1,280萬</div><div class="c-per">坪單價 25～30萬</div></div><div class="c-arr">→</div></div></div>
+      </a>
+      <!-- Card 6 -->
+      <a href="inventory.html" class="card c-card reveal d3">
+        <div class="c-thumb ct6"><div class="c-badges"><span class="badge badge-green">新上架</span></div>🌿<div class="c-avail"><div class="c-avtrack"><div class="c-avfill" style="width:95%"></div></div><div class="c-avpct">95% 可售</div></div></div>
+        <div class="c-body"><div class="c-name">關廟森活</div><div class="c-loc">台南市 關廟區 · 綠境建設</div><div class="c-specs"><div><div class="sl">類型</div><div class="sv">透天別墅</div></div><div><div class="sl">可售戶別</div><div class="sv">18 戶</div></div><div><div class="sl">坪數</div><div class="sv">48～65坪</div></div><div><div class="sl">類別</div><div class="sv">新成屋</div></div></div><div class="c-pr"><div><div class="c-price">1,200～1,680萬</div><div class="c-per">坪單價 22～26萬</div></div><div class="c-arr">→</div></div></div>
+      </a>
+    </div>
+
+    <div class="pagination">
+      <a href="#" class="pg-btn active">1</a>
+      <a href="#" class="pg-btn">2</a>
+      <a href="#" class="pg-btn">3</a>
+      <a href="#" class="pg-btn">→</a>
+    </div>
+  </section>
+</div>
+<div id="footer-slot"></div>
+<script src="shared.js"></script>
+<script>initShared('cases.html');</script>
+</body></html>
